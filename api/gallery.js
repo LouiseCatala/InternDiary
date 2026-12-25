@@ -13,13 +13,20 @@ export default async function handler(req, res) {
     const { data: { user }, error: authError } = await db.auth.getUser(token)
     if (authError || !user) return res.status(401).json({ error: 'Sign in required' })
     const path = `${user.id}/gallery.jpg`, bucket = db.storage.from('ojt-gallery')
+    let caption = user.user_metadata?.gallery_caption || ''
     if (req.method === 'POST') {
-      const image = parseAvatar(req.body?.image)
-      if (!image) return res.status(400).json({ error: 'Choose a valid photo' })
-      const { error } = await bucket.upload(path, image, { contentType: 'image/jpeg', upsert: true, cacheControl: '0' })
+      if (typeof req.body?.caption !== 'string' || req.body.caption.trim().length > 240) return res.status(400).json({ error: 'Caption must be 240 characters or fewer' })
+      caption = req.body.caption.trim()
+      if (req.body.image != null) {
+        const image = parseAvatar(req.body.image)
+        if (!image) return res.status(400).json({ error: 'Choose a valid photo' })
+        const { error } = await bucket.upload(path, image, { contentType: 'image/jpeg', upsert: true, cacheControl: '0' })
+        if (error) throw error
+      }
+      const { error } = await db.auth.admin.updateUserById(user.id, { user_metadata: { ...user.user_metadata, gallery_caption: caption } })
       if (error) throw error
     }
     const { data, error } = await bucket.createSignedUrl(path, 3600)
-    return res.status(200).json({ photoUrl: error ? null : data.signedUrl })
+    return res.status(200).json({ photoUrl: error ? null : data.signedUrl, caption })
   } catch { return res.status(500).json({ error: 'Could not save gallery photo' }) }
 }

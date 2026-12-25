@@ -37,3 +37,10 @@
 #gallery-edit { width: 100%; margin-top: 22px; }
 .gallery-actions { display: flex; gap: 10px; margin: 12px 0; }
 .gallery-actions button { border: 1px solid #c7d0bf; background: #e4ecdc; color: #354a30; border-radius: 9px; padding: 8px 14px; font-weight: 700; }
+
+.gallery-memory { display: grid; grid-template-columns: minmax(100px, .55fr) minmax(0, 1.45fr); gap: 16px; align-items: center; }
+.gallery-memory .gallery-frame-caption { display: grid; padding: 0; overflow-wrap: anywhere; }
+#gallery-caption { white-space: pre-wrap; font-size: 16px; }
+.gallery-caption-field { display: grid; gap: 8px; margin-top: 18px; font-weight: 700; font-size: 14px; }
+.gallery-caption-field textarea { width: 100%; resize: vertical; border: 1px solid #c7d0bf; border-radius: 10px; padding: 10px; background: #fffdf7; }
+@media(max-width: 600px) { .gallery-memory { grid-template-columns: 1fr; } .gallery-memory .gallery-display { grid-row: 1; } }
