@@ -496,3 +496,14 @@
   .auth-art .note-card { display: none; }
   .auth-art .art-footer { top: 0; }
 }
+
+@media (max-width: 760px) {
+  .workspace-menu > summary {
+    width: 44px; height: 44px; padding: 10px;
+    align-items: center; justify-content: center;
+  }
+  .workspace-menu > summary::after,
+  .workspace-menu[open] > summary::after { content: none; }
+  .menu-lines { display: flex; flex-direction: column; gap: 5px; width: 22px; }
+  .menu-lines i { display: block; width: 22px; height: 2px; border-radius: 2px; background: #293329; }
+}

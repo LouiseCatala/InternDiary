@@ -324,7 +324,7 @@ function mountMobileMenu(sidebar) {
   const menu = document.createElement('details')
   menu.className = 'workspace-menu'
   const toggle = document.createElement('summary')
-  toggle.textContent = 'Menu'
+  toggle.innerHTML = '<span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>'
   toggle.setAttribute('aria-label', 'Workspace menu')
   const items = document.createElement('div')
   items.className = 'workspace-menu-items'
