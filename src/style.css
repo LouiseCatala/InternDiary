@@ -204,3 +204,11 @@
   .admin-gallery-frame .gallery-memory { grid-template-columns: 1fr; }
   .admin-gallery-frame .gallery-display { grid-row: 1; }
 }
+
+.admin-overview-person {
+  display: flex; align-items: center; gap: 12px; margin: 20px 0;
+  padding: 12px 16px; border: 1px solid #d5d8ca; border-radius: 14px;
+  background: #f5f3eb;
+}
+.admin-overview-person p { margin: 2px 0 0; color: #697365; }
+.admin-overview-person > span { margin-left: auto; color: #697365; font-size: 12px; }

@@ -1,3 +1,4 @@
+import { renderUserOverview } from './admin-overview.js'
 export async function showAdminPage(options, state = { view: 'users', page: 1 }) {
   const { app, icon, escapeHtml, adminRequest, mountNavigation, openWorkspace } = options
   const { view, page = 1, id } = state
@@ -34,7 +35,7 @@ export async function showAdminPage(options, state = { view: 'users', page: 1 })
   mountNavigation(view === 'gallery' ? 'admin-gallery' : 'admin')
   const heading = root.querySelector('.admin-workspace-heading')
   const body = root.querySelector('.admin-workspace-body')
-  const title = view === 'gallery' ? 'OJT Gallery' : view === 'user' ? 'User overview' : 'Admin panel'
+  const title = view === 'gallery' ? 'OJT Gallery' : view === 'user' ? 'Overview' : 'Admin panel'
   heading.classList.add('gallery-heading')
   heading.innerHTML = `<div class="eyebrow dark">${view === 'gallery' ? 'ADMIN COLLECTION' : 'ADMIN WORKSPACE'}</div>
     <h1>${title}<span>.</span></h1>`
@@ -138,17 +139,7 @@ export async function showAdminPage(options, state = { view: 'users', page: 1 })
       if (!data.photos.length) grid.textContent = 'No photos on this page.'
       pager(data.hasMore)
     } else if (view === 'user') {
-      const user = data.user
-      body.innerHTML = `<section class="surface admin-user-detail">
-        <img class="leader-avatar" src="${escapeHtml(user.avatarUrl || '/mark.jpg')}" alt="">
-        <h2>${escapeHtml(user.name)}</h2><p>${escapeHtml(user.email || '')}</p>
-        <div class="admin-detail-stats"><strong>${data.hours} total hours</strong>
-          <strong>${data.entries.length} days logged</strong></div>
-        <h3>Daily entries</h3>
-        ${data.entries.length ? data.entries.map(entry => `<article class="admin-entry">
-          <strong>${escapeHtml(entry.entry_date)} · ${Number(entry.hours)} hrs</strong>
-          <p>${escapeHtml(entry.activities)}</p></article>`).join('') : '<p>No entries yet.</p>'}
-      </section>`
+      renderUserOverview(body, data, { icon, escapeHtml })
     } else {
       body.innerHTML = '<section class="surface admin-surface"><h2>Users</h2><div class="admin-user-list"></div></section>'
       const list = body.querySelector('.admin-user-list')
