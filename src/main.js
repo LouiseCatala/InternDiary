@@ -61,11 +61,12 @@ const monthLabel = (m) =>
     month: 'long',
     year: 'numeric',
   })
-const adminRequest = async (method = 'GET', body, page = 1, check = false) => {
+const adminRequest = async (method = 'GET', body, page = 1, check = false, query = {}) => {
   const {
     data: { session: current },
   } = await db.auth.getSession()
-  const response = await fetch(`/api/admin?page=${page}${check ? '&check=1' : ''}`, {
+  const params = new URLSearchParams({ page: String(page), ...(check ? { check: '1' } : {}), ...query })
+  const response = await fetch(`/api/admin?${params}`, {
     method,
     headers: {
       Authorization: `Bearer ${current?.access_token || ''}`,
@@ -386,6 +387,23 @@ function mountNavigation(active) {
       ${active === key ? 'aria-current="page"' : ''}>
       ${icon(symbol, 19)} ${label}
     </button>`
+  if (active.startsWith('admin')) {
+    sidebar.innerHTML = html`
+      <div class="brand">${logo}</div>
+      <div class="sidebar-caption">ADMIN WORKSPACE</div>
+      <nav aria-label="Admin navigation">
+        ${navButton('admin', 'Admin panel', 'ShieldCheck')}
+        ${navButton('admin-gallery', 'OJT Gallery', 'Image')}
+      </nav>
+      <div class="sidebar-grow"></div>
+      <button class="sidebar-signout signout">${icon('LogOut', 18)} Sign out</button>
+    `
+    sidebar.querySelectorAll('[data-workspace]').forEach(button => {
+      button.onclick = () => openWorkspace(button.dataset.workspace)
+    })
+    sidebar.querySelector('.signout').onclick = signOut
+    return
+  }
   sidebar.innerHTML = html`
     <div class="brand">${logo}</div>
     <div class="sidebar-caption">YOUR WORKSPACE</div>
@@ -410,9 +428,9 @@ function mountNavigation(active) {
   sidebar.querySelector('.signout').onclick = signOut
 }
 
-function openWorkspace(page) {
+function openWorkspace(page, id) {
   const options = {
-    app, logo, icon, db, escapeHtml, adminRequest, dashboard, signOut, mountNavigation,
+    app, logo, icon, db, escapeHtml, adminRequest, dashboard, signOut, mountNavigation, openWorkspace,
   }
   if (page === 'overview' || page === 'entries') {
     dashboard()
@@ -423,8 +441,9 @@ function openWorkspace(page) {
   } else if (page === 'leaderboard') {
     showLeaderboard(options)
     mountNavigation('leaderboard')
-  } else if (page === 'admin' && isAdmin) {
-    showAdminPage(options)
+  } else if (isAdmin && ['admin', 'admin-gallery', 'admin-user'].includes(page)) {
+    const view = page === 'admin-gallery' ? 'gallery' : page === 'admin-user' ? 'user' : 'users'
+    showAdminPage(options, { view, page: 1, id })
   }
 }
 

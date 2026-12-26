@@ -1,3 +1,4 @@
+import { adminTools } from '../server/admin-tools.js'
 import { createClient } from '@supabase/supabase-js'
 
 export const isAdmin = (user, email) => Boolean(user?.email_confirmed_at && email && user.email?.toLowerCase() === email.toLowerCase())
@@ -20,6 +21,7 @@ export default async function handler(req, res) {
     }
     if (!key) return res.status(503).json({ error: 'Admin service is not configured' })
     const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+    if (req.query?.view) return await adminTools(req, res, db)
     if (req.method === 'GET') {
       const page = Number(req.query?.page || 1)
       if (!Number.isSafeInteger(page) || page < 1) return res.status(400).json({ error: 'Invalid page' })
