@@ -15,8 +15,11 @@ export default async function handler(req, res) {
     const { data: { user }, error: authError } = await db.auth.getUser(token)
     if (authError || !user) return res.status(401).json({ error: 'Sign in required' })
     if (!isAdmin(user, adminEmail)) return res.status(403).json({ error: 'Admin access required' })
+    if (req.method === 'GET' && req.query?.check === '1') {
+      return res.status(200).json({ isAdmin: true })
+    }
     if (req.method === 'GET') {
-      const page = Number(req.query.page || 1)
+      const page = Number(req.query?.page || 1)
       if (!Number.isSafeInteger(page) || page < 1) return res.status(400).json({ error: 'Invalid page' })
       const { data, error } = await db.auth.admin.listUsers({ page, perPage: 25 })
       if (error) throw error

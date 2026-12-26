@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite'
 import gallery from './api/gallery.js'
 import bookPhoto from './api/book-photo.js'
 import leaderboard from './api/leaderboard.js'
+import admin from './api/admin.js'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -14,7 +15,7 @@ export default defineConfig(({ mode }) => {
       configureServer(server) {
         server.middlewares.use(async (req, res, next) => {
           const route = req.url?.split('?')[0]
-          if (!['/api/gallery', '/api/book-photo', '/api/leaderboard'].includes(route)) return next()
+          if (!['/api/gallery', '/api/book-photo', '/api/leaderboard', '/api/admin'].includes(route)) return next()
           req.query = Object.fromEntries(new URL(req.url, 'http://localhost').searchParams)
           res.status = code => { res.statusCode = code; return res }
           res.json = data => {
@@ -30,7 +31,13 @@ export default defineConfig(({ mode }) => {
               }
               req.body = JSON.parse(body)
             }
-            await (route === '/api/book-photo' ? bookPhoto : route === '/api/leaderboard' ? leaderboard : gallery)(req, res)
+            const handlers = {
+              '/api/book-photo': bookPhoto,
+              '/api/leaderboard': leaderboard,
+              '/api/admin': admin,
+              '/api/gallery': gallery,
+            }
+            await handlers[route](req, res)
           } catch {
             if (!res.writableEnded) res.status(400).json({ error: 'Invalid gallery request' })
           }

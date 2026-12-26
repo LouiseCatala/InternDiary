@@ -61,11 +61,11 @@ const monthLabel = (m) =>
     month: 'long',
     year: 'numeric',
   })
-const adminRequest = async (method = 'GET', body, page = 1) => {
+const adminRequest = async (method = 'GET', body, page = 1, check = false) => {
   const {
     data: { session: current },
   } = await db.auth.getSession()
-  const response = await fetch(`/api/admin?page=${page}`, {
+  const response = await fetch(`/api/admin?page=${page}${check ? '&check=1' : ''}`, {
     method,
     headers: {
       Authorization: `Bearer ${current?.access_token || ''}`,
@@ -79,8 +79,8 @@ const adminRequest = async (method = 'GET', body, page = 1) => {
 }
 const checkAdmin = async () => {
   try {
-    await adminRequest()
-    isAdmin = true
+    const result = await adminRequest('GET', null, 1, true)
+    isAdmin = result.isAdmin === true
   } catch {
     isAdmin = false
   }
@@ -355,7 +355,8 @@ function authPage() {
       await loadEntries()
       await checkAdmin()
       await loadProfileAvatar()
-      dashboard()
+      if (isAdmin) openWorkspace('admin')
+      else dashboard()
     } catch {
       message.textContent = 'Unable to sign in. Please try again.'
     } finally {
@@ -392,7 +393,7 @@ function mountNavigation(active) {
       ${navButton('overview', 'Overview', 'LayoutDashboard')}
       ${navButton('entries', 'My entries', 'BookOpen')}
       ${navButton('leaderboard', 'Leaderboards', 'Trophy')}
-      ${isAdmin ? navButton('admin', 'Users', 'Users') : ''}
+      ${isAdmin ? navButton('admin', 'Admin panel', 'ShieldCheck') : ''}
     </nav>
     <div class="sidebar-grow"></div>
     <button type="button" class="sidebar-motivation gallery-card"
@@ -927,7 +928,8 @@ if (db) {
       await loadEntries()
       await checkAdmin()
       await loadProfileAvatar()
-      dashboard()
+      if (isAdmin) openWorkspace('admin')
+      else dashboard()
     } else authPage()
   })
 } else authPage()
