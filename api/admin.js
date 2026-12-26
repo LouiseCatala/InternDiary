@@ -35,7 +35,8 @@ export default async function handler(req, res) {
     const { error } = await db.auth.admin.updateUserById(userId, { password })
     if (error) return res.status(400).json({ error: error.message })
     return res.status(200).json({ ok: true })
-  } catch {
-    return res.status(500).json({ error: 'Admin request failed' })
+  } catch (error) {
+    console.error('Admin operation failed', { view: req.query?.view || 'users', code: error?.code || error?.status || 'unknown' })
+    return res.status(500).json({ error: 'Could not load or update admin data. Please try again.' })
   }
 }

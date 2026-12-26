@@ -194,3 +194,13 @@
 .admin-detail-stats { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
 .admin-entry { border-top: 1px solid #d6dbce; padding: 12px 0; }
 .admin-entry p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; }
+
+.admin-gallery-grid { display: grid; gap: 24px; }
+.admin-gallery-frame .gallery-memory { grid-template-columns: minmax(110px, .55fr) minmax(0, 1.45fr); }
+.admin-gallery-frame .gallery-frame-caption { display: grid; align-content: center; overflow-wrap: anywhere; }
+.admin-gallery-frame .gallery-frame-caption strong { white-space: pre-wrap; }
+.admin-gallery-frame .gallery-display { max-height: 380px; }
+@media (max-width: 600px) {
+  .admin-gallery-frame .gallery-memory { grid-template-columns: 1fr; }
+  .admin-gallery-frame .gallery-display { grid-row: 1; }
+}

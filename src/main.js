@@ -393,9 +393,13 @@ function mountNavigation(active) {
       <div class="sidebar-caption">ADMIN WORKSPACE</div>
       <nav aria-label="Admin navigation">
         ${navButton('admin', 'Admin panel', 'ShieldCheck')}
-        ${navButton('admin-gallery', 'OJT Gallery', 'Image')}
+        
       </nav>
       <div class="sidebar-grow"></div>
+      <button type="button" class="sidebar-motivation gallery-card" data-workspace="admin-gallery"
+        ${active === 'admin-gallery' ? 'aria-current="page"' : ''}>
+        <span>${icon('Image', 24)}</span><strong>OJT Gallery</strong><p>Manage uploaded photos.</p>
+      </button>
       <button class="sidebar-signout signout">${icon('LogOut', 18)} Sign out</button>
     `
     sidebar.querySelectorAll('[data-workspace]').forEach(button => {

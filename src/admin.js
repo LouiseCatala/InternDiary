@@ -6,7 +6,7 @@ export async function showAdminPage(options, state = { view: 'users', page: 1 })
   root.innerHTML = `
     <aside class="sidebar"></aside>
     <main class="dashboard-main">
-      <div class="dashboard-content admin-workspace">
+      <div class="dashboard-content admin-workspace gallery-layout">
         <header class="admin-workspace-heading"></header>
         <div class="admin-workspace-body" role="status">Loading…</div>
       </div>
@@ -35,7 +35,8 @@ export async function showAdminPage(options, state = { view: 'users', page: 1 })
   const heading = root.querySelector('.admin-workspace-heading')
   const body = root.querySelector('.admin-workspace-body')
   const title = view === 'gallery' ? 'OJT Gallery' : view === 'user' ? 'User overview' : 'Admin panel'
-  heading.innerHTML = `<div class="eyebrow dark">ADMIN WORKSPACE</div>
+  heading.classList.add('gallery-heading')
+  heading.innerHTML = `<div class="eyebrow dark">${view === 'gallery' ? 'ADMIN COLLECTION' : 'ADMIN WORKSPACE'}</div>
     <h1>${title}<span>.</span></h1>`
   if (view === 'user') {
     const back = document.createElement('button')
@@ -117,15 +118,19 @@ export async function showAdminPage(options, state = { view: 'users', page: 1 })
     body.replaceChildren()
     if (view === 'gallery') {
       const grid = document.createElement('div')
-      grid.className = 'admin-photo-grid'
+      grid.className = 'admin-gallery-grid'
       body.append(grid)
       for (const photo of data.photos) {
         const card = document.createElement('article')
-        card.className = 'admin-photo-card'
-        card.innerHTML = `<img src="${escapeHtml(photo.photoUrl)}" alt="Gallery photo">
-          <strong>${escapeHtml(photo.name)}</strong>
-          <p>${escapeHtml(photo.caption || 'No caption')}</p>
-          <div class="admin-tool-actions"><button data-edit>Edit</button><button data-delete>Delete</button></div>`
+        card.className = 'gallery-frame admin-gallery-frame'
+        card.innerHTML = `<div class="gallery-frame-top"><span>OJT PHOTO</span><span>ACCOUNT COLLECTION</span></div>
+          <div class="gallery-memory">
+            <div class="gallery-frame-caption"><span>CAPTION</span>
+              <strong>${escapeHtml(photo.caption || 'No caption')}</strong>
+              <span>${escapeHtml(photo.name)}</span></div>
+            <div class="gallery-display"><img src="${escapeHtml(photo.photoUrl)}" alt="OJT photo"></div>
+          </div>
+          <div class="admin-tool-actions"><button data-edit>Edit photo</button><button data-delete>Delete</button></div>`
         card.querySelector('[data-edit]').onclick = () => editPhoto(photo)
         card.querySelector('[data-delete]').onclick = () => deletePhoto(photo)
         grid.append(card)

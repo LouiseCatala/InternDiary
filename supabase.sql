@@ -10,7 +10,8 @@ create table if not exists public.entries (
 );
 create index if not exists entries_user_date_idx on public.entries (user_id, entry_date desc);
 alter table public.entries enable row level security;
-grant usage on schema public to authenticated;
+grant usage on schema public to authenticated, service_role;
+grant select on public.entries to service_role;
 grant select, insert, update, delete on public.entries to authenticated;
 drop policy if exists "Users can read own entries" on public.entries;
 drop policy if exists "Users can create own entries" on public.entries;

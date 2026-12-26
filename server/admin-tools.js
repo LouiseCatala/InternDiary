@@ -12,11 +12,12 @@ export async function adminTools(req, res, db) {
     if (error) throw error
     const bucket = db.storage.from('ojt-gallery')
     const users = data.users
+    if (!users.length) return res.status(200).json({ photos: [], page, hasMore: false })
     const { data: urls, error: signError } = await bucket.createSignedUrls(
       users.map(u => `${u.id}/gallery.jpg`), 3600
     )
     if (signError) throw signError
-    const photos = users.flatMap((u, i) => urls?.[i]?.signedUrl ? [{
+    const photos = users.flatMap((u, i) => urls?.[i]?.signedUrl && !urls[i].error ? [{
       id: u.id,
       name: u.user_metadata?.full_name || 'Intern',
       caption: u.user_metadata?.gallery_caption || '',
@@ -27,8 +28,10 @@ export async function adminTools(req, res, db) {
   if (view === 'user' && req.method === 'GET') {
     const id = req.query?.id
     if (!validId(id)) return res.status(400).json({ error: 'Invalid user' })
-    const { data: { user }, error } = await db.auth.admin.getUserById(id)
-    if (error || !user) return res.status(404).json({ error: 'User not found' })
+    const { data: userData, error } = await db.auth.admin.getUserById(id)
+    if (error) throw error
+    const user = userData?.user
+    if (!user) return res.status(404).json({ error: 'User not found' })
     const entries = []
     for (let offset = 0; ; offset += 1000) {
       const { data, error: entryError } = await db.from('entries')
