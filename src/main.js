@@ -181,6 +181,9 @@ function authPage() {
           <div class="diary3d" data-page="0">
             <div class="diary-spread">
               <div class="diary-left">
+                <div class="diary-book-caption">
+                  <span class="diary-saved-caption" hidden></span>
+                </div>
               </div>
               <div class="diary-right">
               </div>
@@ -190,12 +193,7 @@ function authPage() {
                   <small>Surprisee!!</small>
                 </div>
                 <div class="diary-back">
-                  <div class="diary-book-caption">
-                    <small>INTERNLOG DIARY</small>
-                    <strong>OJT Gallery</strong>
-                    <span class="diary-saved-caption" hidden>
-                    </span>
-                  </div>
+                  
                 </div>
               </div>
               <div class="diary-cover">
@@ -378,6 +376,57 @@ async function loadEntries() {
   }
   entries = data || []
 }
+function mountNavigation(active) {
+  const sidebar = document.querySelector('.sidebar')
+  if (!sidebar) return
+  const navButton = (key, label, symbol) => html`
+    <button type="button" data-workspace="${key}"
+      class="${active === key ? 'nav-active' : ''}"
+      ${active === key ? 'aria-current="page"' : ''}>
+      ${icon(symbol, 19)} ${label}
+    </button>`
+  sidebar.innerHTML = html`
+    <div class="brand">${logo}</div>
+    <div class="sidebar-caption">YOUR WORKSPACE</div>
+    <nav aria-label="Workspace">
+      ${navButton('overview', 'Overview', 'LayoutDashboard')}
+      ${navButton('entries', 'My entries', 'BookOpen')}
+      ${navButton('leaderboard', 'Leaderboards', 'Trophy')}
+      ${isAdmin ? navButton('admin', 'Users', 'Users') : ''}
+    </nav>
+    <div class="sidebar-grow"></div>
+    <button type="button" class="sidebar-motivation gallery-card"
+      data-workspace="gallery" ${active === 'gallery' ? 'aria-current="page"' : ''}>
+      <span>${icon('Image', 24)}</span>
+      <strong>OJT Gallery</strong>
+      <p>View your internship photo.</p>
+    </button>
+    <button class="sidebar-signout signout">${icon('LogOut', 18)} Sign out</button>
+  `
+  sidebar.querySelectorAll('[data-workspace]').forEach(button => {
+    button.onclick = () => openWorkspace(button.dataset.workspace)
+  })
+  sidebar.querySelector('.signout').onclick = signOut
+}
+
+function openWorkspace(page) {
+  const options = {
+    app, logo, icon, db, escapeHtml, adminRequest, dashboard, signOut, mountNavigation,
+  }
+  if (page === 'overview' || page === 'entries') {
+    dashboard()
+    if (page === 'entries') document.querySelector('#recent')?.scrollIntoView({ behavior: 'smooth' })
+  } else if (page === 'gallery') {
+    showGallery(options)
+    mountNavigation('gallery')
+  } else if (page === 'leaderboard') {
+    showLeaderboard(options)
+    mountNavigation('leaderboard')
+  } else if (page === 'admin' && isAdmin) {
+    showAdminPage(options)
+  }
+}
+
 function dashboard() {
   if (avatarRefreshAt && Date.now() > avatarRefreshAt) loadProfileAvatar()
   const monthEntries = entries.filter((e) => e.entry_date.startsWith(month))
@@ -686,15 +735,11 @@ function dashboard() {
       </div>
     </dialog>
   `
-  document.querySelectorAll('.signout').forEach((el) => (el.onclick = signOut))
-  document
-    .querySelectorAll('#gallery-nav,.gallery-mobile')
-    .forEach(
-      (el) =>
-        (el.onclick = () => showGallery({ app, logo, icon, db, dashboard, signOut }))
+  mountNavigation('overview')
+  document.querySelectorAll('.gallery-mobile').forEach(button => {
+    button.onclick = () => openWorkspace(
+      button.id === 'leader-mobile' ? 'leaderboard' : 'gallery'
     )
-  document.querySelectorAll('#leader-nav, #leader-mobile').forEach((button) => {
-    button.onclick = () => showLeaderboard({ app, logo, icon, db, escapeHtml, dashboard, signOut })
   })
   document.querySelector('.profile-trigger').onclick = () =>
     openProfile({
@@ -712,13 +757,6 @@ function dashboard() {
       onSignOut: signOut,
     })
   document.querySelector('#new-entry').onclick = () => openEditor(today)
-  document
-    .querySelector('#admin-nav')
-    ?.addEventListener('click', () =>
-      showAdminPage({ app, logo, icon, escapeHtml, adminRequest, dashboard, signOut })
-    )
-  document.querySelector('#jump-entries').onclick = () =>
-    document.querySelector('#recent').scrollIntoView({ behavior: 'smooth' })
   document.querySelector('#calendar-year').onchange = (e) =>
     setCalendarMonth(Number(e.target.value), Number(month.slice(5)))
   document.querySelector('#calendar-month').onchange = (e) =>

@@ -118,3 +118,60 @@
   color: #25241f;
   border-color: #e2e4d9;
 }
+
+.gallery-card[aria-current="page"] { background: #d2e2c8; outline: 2px solid #829b75; }
+
+@media (max-width: 760px) {
+  .dashboard { flex-direction: column; }
+  .dashboard .sidebar {
+    display: flex;
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 14px 18px;
+    gap: 10px;
+    border-right: 0;
+    border-bottom: 1px solid #e3e1d7;
+  }
+  .dashboard .sidebar .sidebar-caption,
+  .dashboard .sidebar .sidebar-grow { display: none; }
+  .dashboard .sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  .dashboard .sidebar nav button,
+  .dashboard .sidebar .sidebar-signout { padding: 8px; gap: 6px; }
+  .dashboard .sidebar .gallery-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    margin: 0;
+    box-shadow: none;
+  }
+  .dashboard .sidebar .gallery-card strong { margin: 0; }
+  .dashboard .sidebar .gallery-card p { margin: 0; }
+  .dashboard .profile-area .gallery-mobile,
+  .dashboard .admin-back { display: none; }
+}
+
+/* Place the saved caption on the left sheet of the open spread. */
+.diary3d[data-page="2"] .diary-left {
+  visibility: visible !important;
+  transform: translateZ(28px);
+  z-index: 4;
+  pointer-events: none;
+}
+.diary-left .diary-book-caption {
+  padding: 12%;
+  color: #713c27;
+  overflow-wrap: anywhere;
+}
+.diary-left .diary-saved-caption {
+  font: 18px/1.45 Georgia, serif;
+  white-space: pre-wrap;
+}
+
+.diary-left .diary-book-caption {
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  padding: 12% 10%;
+}
