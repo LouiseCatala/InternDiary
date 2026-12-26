@@ -160,7 +160,7 @@ function authPage() {
           <div class="float-card hours-card">
             <div class="float-icon">${icon('Clock3', 20)}</div>
             <small>HOURS LOGGED</small>
-            <strong>192<span>  h</span>
+            <strong>520<span>  h</span>
             </strong>
             <div class="mini-bars">
               <i>

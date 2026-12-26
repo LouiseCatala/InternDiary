@@ -326,3 +326,54 @@
 .diary3d[data-page="0"] .diary-right img {
   opacity: 1; transition: none;
 }
+
+/* Give the animated spread its own space between the hero and footer. */
+.auth-art .scene {
+  position: relative; top: auto; right: auto; width: 100%;
+  flex: 1 0 auto; min-height: clamp(310px, 38vw, 460px);
+  margin: 20px 0 26px; transform: none; transform-origin: center;
+  display: grid; place-items: center; perspective: 1100px;
+}
+.auth-art .diary3d {
+  width: min(240px, 37cqw); height: auto; aspect-ratio: 7 / 9;
+  transform: rotateY(-5deg) rotateX(3deg) rotateZ(-1deg);
+  transition: transform .85s cubic-bezier(.3,.05,.2,1);
+}
+.auth-art .diary3d[data-page="1"] {
+  transform: translateX(50%) rotateY(-5deg) rotateX(3deg) rotateZ(-1deg);
+}
+.auth-art .art-footer { margin-top: 0; flex-shrink: 0; }
+.auth-art .art-copy, .auth-art .art-header { flex-shrink: 0; }
+.scene:has(.diary3d[data-closing="true"]) .float-card,
+.scene:has(.diary3d[data-closing="true"]) .scene-star,
+.scene:has(.diary3d[data-closing="true"]) .orbit { visibility: hidden; }
+@media (max-width: 760px) {
+  .auth-art { min-height: 0; }
+  .auth-art .scene { min-height: clamp(260px, 75vw, 380px); margin: 16px 0 22px; }
+  .auth-art .diary3d { width: min(210px, 37cqw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-art .diary3d { transition: none; }
+}
+
+/* Fold the inside cover with the spine instead of leaving a flat sheet behind. */
+.diary3d[data-page="1"] .diary-left {
+  transform-origin: right center;
+  transform: rotateY(0deg) translateZ(28px);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: visibility 0s .4s;
+}
+.diary3d[data-page="0"][data-closing="true"] .diary-left {
+  visibility: visible !important;
+  transform-origin: right center;
+  transform: rotateY(180deg) translateZ(28px);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform .85s cubic-bezier(.3,.04,.18,1) !important;
+}
+.diary3d[data-page="0"][data-closing="true"] .diary-cover {
+  transition: transform .85s cubic-bezier(.3,.04,.18,1) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .diary3d[data-page="0"][data-closing="true"] .diary-left,
+  .diary3d[data-page="0"][data-closing="true"] .diary-cover { transition: none !important; }
+}
