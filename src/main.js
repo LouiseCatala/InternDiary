@@ -1,6 +1,8 @@
+import { setupDiary } from './book-client.js'
 import { createClient } from '@supabase/supabase-js'
 import { createElement, icons } from 'lucide'
 import './style.css'
+import { exportEntriesCsv } from './csv-export.js'
 import { showAdminPage } from './admin.js'
 import { openProfile } from './profile.js'
 import { showGallery } from './gallery.js'
@@ -246,66 +248,7 @@ function authPage() {
         </footer>
       </main>
   `
-  const bookPage = document.querySelector('.diary-right')
-  const bookCaption = document.querySelector('.diary-saved-caption')
-  fetch('/api/book-photo')
-    .then((response) => (response.ok ? response.json() : null))
-    .then((data) => {
-      if (!data?.photoUrl || !bookPage.isConnected) return
-      const img = document.createElement('img')
-      img.alt = 'OJT Gallery photo'
-      img.dataset.bookContent = ''
-      img.setAttribute('aria-hidden', 'true')
-      img.onload = () => {
-        if (!bookPage.isConnected) return
-        bookPage.replaceChildren(img)
-        bookCaption.textContent = data.caption || ''
-        bookCaption.hidden = !data.caption
-      }
-      img.src = data.photoUrl
-    })
-    .catch(() => {})
-  const diary = document.querySelector('.diary3d')
-  const diaryControl = diary.querySelector('button')
-  let page = 0
-  let turning = false
-  diaryControl.onclick = () => {
-    if (turning) return
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, reduced ? 0 : ms))
-    ;(async () => {
-      turning = true
-      const hasPhotoPage = Boolean(
-        diary.querySelector('.diary-right [data-book-content]')
-      )
-      if (page === 2 || (page === 1 && !hasPhotoPage)) {
-        diary.dataset.closing = 'true'
-        if (page === 2) {
-          diary.dataset.page = '1'
-          await wait(500)
-        }
-        diary.dataset.page = '0'
-        page = 0
-      } else {
-        page++
-        diary.dataset.page = String(page)
-      }
-      diaryControl.setAttribute(
-        'aria-label',
-        page === 0
-          ? 'Open diary'
-          : page === 1 && hasPhotoPage
-            ? 'Turn page to reveal photo'
-            : 'Close diary'
-      )
-      diary
-        .querySelectorAll('.diary-right [data-book-content]')
-        .forEach((el) => el.setAttribute('aria-hidden', String(page !== 2)))
-      await wait(page === 2 ? 1550 : page === 0 ? 550 : 1300)
-      delete diary.dataset.closing
-      turning = false
-    })()
-  }
+  setupDiary()
   document.querySelector('#switch-auth').onclick = () => {
     mode = mode === 'signup' ? 'signin' : 'signup'
     authPage()
@@ -367,15 +310,16 @@ function authPage() {
 
 async function loadEntries() {
   if (!db || !session) return
-  const { data, error } = await db
-    .from('entries')
-    .select('id,entry_date,activities,hours')
-    .order('entry_date', { ascending: false })
-  if (error) {
-    alert(error.message)
-    return
+  const loaded = []
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await db.from('entries')
+      .select('id,entry_date,activities,hours').eq('user_id', session.user.id)
+      .order('entry_date', { ascending: false }).range(offset, offset + 999)
+    if (error) { alert(error.message); return }
+    loaded.push(...(data || []))
+    if (!data || data.length < 1000) break
   }
-  entries = data || []
+  entries = loaded
 }
 function mountNavigation(active) {
   const sidebar = document.querySelector('.sidebar')
@@ -619,6 +563,7 @@ function dashboard() {
                   ${monthOptions}
                 </select>
               </div>
+              <button type="button" class="csv-export" id="export-entries" title="Export all your entries as CSV">Export CSV</button>
             </div>
             <div class="calendar-scroll">
               <div class="weekdays">
@@ -780,6 +725,7 @@ function dashboard() {
       onSignOut: signOut,
     })
   document.querySelector('#new-entry').onclick = () => openEditor(today)
+  document.querySelector('#export-entries').onclick = () => exportEntriesCsv(entries, month)
   document.querySelector('#calendar-year').onchange = (e) =>
     setCalendarMonth(Number(e.target.value), Number(month.slice(5)))
   document.querySelector('#calendar-month').onchange = (e) =>

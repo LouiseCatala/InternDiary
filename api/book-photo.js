@@ -8,13 +8,30 @@ export default async function handler(req, res) {
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
   try {
     const bucket = db.storage.from('ojt-gallery')
-    const { data: files, error } = await bucket.list('showcase', { limit: 1, sortBy: { column: 'updated_at', order: 'desc' } })
-    if (error) throw error
-    const file = files?.[0]
-    if (!file || !/^[0-9a-f-]{36}\.jpg$/i.test(file.name)) return res.status(200).json({ photoUrl: null })
-    const { data: signed, error: signError } = await bucket.createSignedUrl(`showcase/${file.name}`, 60)
-    if (signError) throw signError
-    const { data: owner } = await db.auth.admin.getUserById(file.name.slice(0, -4))
-    return res.status(200).json({ photoUrl: signed.signedUrl, caption: owner?.user?.user_metadata?.gallery_caption || '' })
-  } catch { return res.status(500).json({ error: 'Could not load book photo' }) }
+    const files = []
+    for (let offset = 0; ; offset += 100) {
+      const { data, error } = await bucket.list('showcase', {
+        limit: 100, offset, sortBy: { column: 'name', order: 'asc' },
+      })
+      if (error) throw error
+      files.push(...data.filter(f => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg$/i.test(f.name)))
+      if (data.length < 100) break
+    }
+    const photos = []
+    for (let i = 0; i < files.length; i += 20) {
+      const batch = files.slice(i, i + 20)
+      const { data: urls, error } = await bucket.createSignedUrls(
+        batch.map(f => 'showcase/' + f.name), 3600)
+      if (error) throw error
+      const items = await Promise.all(batch.map(async (file, index) => {
+        if (!urls[index]?.signedUrl || urls[index].error) return null
+        const { data } = await db.auth.admin.getUserById(file.name.slice(0, -4))
+        return { photoUrl: urls[index].signedUrl, caption: data?.user?.user_metadata?.gallery_caption || '' }
+      }))
+      photos.push(...items.filter(Boolean))
+    }
+    return res.status(200).json({ photos })
+  } catch {
+    return res.status(500).json({ error: 'Could not load book photos' })
+  }
 }

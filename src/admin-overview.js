@@ -1,3 +1,5 @@
+import { exportEntriesCsv } from './csv-export.js'
+
 export function renderUserOverview(container, data, { icon, escapeHtml }) {
   const { user, entries } = data
   const esc = escapeHtml
@@ -52,6 +54,7 @@ export function renderUserOverview(container, data, { icon, escapeHtml }) {
             <select data-month aria-label="Month">${monthNames.map((name, i) =>
               `<option value="${i + 1}" ${i + 1 === m ? 'selected' : ''}>${name}</option>`).join('')}</select>
           </div>
+          <button type="button" class="csv-export" data-export title="Export this user's entries as CSV">Export CSV</button>
         </div>
         <div class="calendar-scroll"><div class="weekdays">
           ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<span>${d}</span>`).join('')}
@@ -67,6 +70,8 @@ export function renderUserOverview(container, data, { icon, escapeHtml }) {
             <span class="recent-hours">${Number(e.hours)}h</span>
           </button>`).join('') || '<div class="no-recent">No entries yet.</div>'}</div>
       </section>`
+    container.querySelector('[data-export]').onclick = () =>
+      exportEntriesCsv(entries, month, 'internlog-' + user.id)
     const changeMonth = () => {
       const y = container.querySelector('[data-year]').value
       const n = container.querySelector('[data-month]').value
