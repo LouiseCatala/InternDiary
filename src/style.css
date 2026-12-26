@@ -212,3 +212,5 @@
 }
 .admin-overview-person p { margin: 2px 0 0; color: #697365; }
 .admin-overview-person > span { margin-left: auto; color: #697365; font-size: 12px; }
+
+.form-message:empty { display: none; }

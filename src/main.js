@@ -234,8 +234,7 @@ function authPage() {
               </label>
               <button class="primary-button" type="submit">${mode === 'signup' ? 'Create account' : 'Sign in'} <span>${icon('ArrowUpRight', 18)}</span>
               </button>
-              <div class="form-message" role="alert">
-              </div>
+              <div class="form-message" role="alert"></div>
             </form>
             <div class="switch-copy">${mode === 'signup' ? 'Already have an account?' : 'New to InternLog?'} <button id="switch-auth">${mode === 'signup' ? 'Sign in' : 'Create an account'}</button>
             </div>${!db ? '<p class="config-note">Connect Supabase to enable accounts.</p>' : ''}</div>
