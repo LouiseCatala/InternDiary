@@ -438,3 +438,16 @@
 @media (prefers-reduced-motion: reduce) {
   .dashboard *, .dashboard *::before, .dashboard *::after { scroll-behavior: auto; }
 }
+
+/* Captions appear only once their matching sheet has settled. */
+.diary3d[data-turning="true"] .diary-left .diary-saved-caption {
+  opacity: 0; transition: none;
+}
+.diary3d .diary-left .diary-saved-caption { transition: opacity .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .diary3d .diary-left .diary-saved-caption { transition: none; }
+}
+
+/* Lift the entire book within the scene. */
+.auth-art .diary3d { top: -24px; }
+@media (max-width: 760px) { .auth-art .diary3d { top: -12px; } }

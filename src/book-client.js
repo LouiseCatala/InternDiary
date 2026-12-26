@@ -31,9 +31,9 @@ export function setupDiary() {
     caption.textContent = photo.caption || ''
     caption.hidden = !photo.caption
   }
-  const show = (photo, img) => {
+  const show = (photo, img, updateCaption = true) => {
     right.replaceChildren(img)
-    setCaption(photo)
+    if (updateCaption) setCaption(photo)
   }
   const turn = async (photo, img) => {
     if (reduced || !Element.prototype.animate) { show(photo, img); return }
@@ -44,17 +44,11 @@ export function setupDiary() {
     front.className = 'diary-turning-front'
     const back = document.createElement('div')
     back.className = 'diary-turning-back'
-    const note = document.createElement('div')
-    note.className = 'diary-book-caption'
-    const text = document.createElement('span')
-    text.className = 'diary-saved-caption'
-    text.textContent = photo.caption || ''
-    note.append(text)
-    back.append(note)
     leaf.append(front, back)
+    diary.dataset.turning = 'true'
     spread.append(leaf)
     front.append(...right.childNodes)
-    show(photo, img)
+    show(photo, img, false)
     try {
       await leaf.animate(
         [
@@ -66,7 +60,9 @@ export function setupDiary() {
     } catch {
       // The next decoded page is already in place if motion is interrupted.
     } finally {
+      setCaption(photo)
       leaf.remove()
+      delete diary.dataset.turning
     }
   }
   const close = async () => {
@@ -99,9 +95,10 @@ export function setupDiary() {
         return
       }
       if (index < 0) {
-        show(photos[next], img)
+        show(photos[next], img, false)
         diary.dataset.page = '1'
-        await wait(1300)
+        await wait(850)
+        setCaption(photos[next])
       } else {
         await turn(photos[next], img)
       }
