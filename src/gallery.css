@@ -44,3 +44,6 @@
 .gallery-caption-field { display: grid; gap: 8px; margin-top: 18px; font-weight: 700; font-size: 14px; }
 .gallery-caption-field textarea { width: 100%; resize: vertical; border: 1px solid #c7d0bf; border-radius: 10px; padding: 10px; background: #fffdf7; }
 @media(max-width: 600px) { .gallery-memory { grid-template-columns: 1fr; } .gallery-memory .gallery-display { grid-row: 1; } }
+
+.gallery-share { display: flex; gap: 8px; align-items: center; margin-top: 16px; font-weight: 700; font-size: 14px; }
+.gallery-share-help { font-size: 12px; color: #687662; margin: 6px 0; line-height: 1.5; }

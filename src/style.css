@@ -110,3 +110,11 @@
 .diary-photo-placeholder strong { font: 24px Georgia, serif; }
 .diary-photo-placeholder span { font: 13px/1.5 Georgia, serif; }
 .diary3d[data-page="2"] .diary-photo-placeholder { opacity: 1; }
+
+.calendar-day:not(.has-entry),
+.calendar-day:not(.has-entry):hover,
+.calendar-day:not(.has-entry).is-selected {
+  background: #fff;
+  color: #25241f;
+  border-color: #e2e4d9;
+}
