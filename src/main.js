@@ -147,9 +147,8 @@ function authPage() {
           <h1>Little steps.<br>
             <em>Big becoming.</em>
           </h1>
-          <p>A beautiful space to capture your days, celebrate your progress, and see how far you've come.</p>
         </div>
-        <div class="scene">
+        <div class="scene"> 
           <div class="orbit orbit-one">
           </div>
           <div class="orbit orbit-two">

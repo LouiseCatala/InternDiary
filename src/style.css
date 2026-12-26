@@ -342,7 +342,7 @@
 .auth-art .diary3d[data-page="1"] {
   transform: translateX(50%) rotateY(-5deg) rotateX(3deg) rotateZ(-1deg);
 }
-.auth-art .art-footer { margin-top: 0; flex-shrink: 0; }
+.auth-art .art-footer { margin-top: 0; flex-shrink: 0; position: relative; top: -20px; }
 .auth-art .art-copy, .auth-art .art-header { flex-shrink: 0; }
 .scene:has(.diary3d[data-closing="true"]) .float-card,
 .scene:has(.diary3d[data-closing="true"]) .scene-star,
@@ -449,5 +449,5 @@
 }
 
 /* Lift the entire book within the scene. */
-.auth-art .diary3d { top: -24px; }
-@media (max-width: 760px) { .auth-art .diary3d { top: -12px; } }
+.auth-art .diary3d { top: -20px; left: -56px; }
+@media (max-width: 760px) { .auth-art .diary3d { top: 8px; left: -48px; } }
