@@ -6,7 +6,7 @@ import admin from './api/admin.js'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  for (const name of ['VITE_SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY']) {
+  for (const name of ['VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY']) {
     if (!process.env[name] && env[name]) process.env[name] = env[name]
   }
   return {
