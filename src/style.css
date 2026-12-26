@@ -289,3 +289,31 @@
 @media (prefers-reduced-motion: reduce) {
   .diary-turning-leaf { display: none; }
 }
+
+
+/* Keep decoded photos on their own sheet during the turn. */
+.diary-spread, .diary-turning-leaf { transform-style: preserve-3d; }
+.diary-turning-front, .diary-turning-back {
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.diary-turning-front { transform: translateZ(.5px); }
+.diary-turning-back { transform: rotateY(180deg) translateZ(.5px); }
+.diary-turning-front img, .diary3d[data-page="1"] .diary-right img {
+  opacity: 1; transition: none; object-fit: contain; object-position: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.diary-turning-front::after { opacity: .55; }
+.diary-turning-back .diary-book-caption {
+  align-items: center; text-align: center; overflow-wrap: anywhere;
+}
+.diary3d[data-page="1"] .diary-cover {
+  transition: transform .85s cubic-bezier(.3,.05,.2,1), visibility 0s .85s;
+}
+.diary3d[data-page="0"] .diary-cover {
+  transition: transform .85s cubic-bezier(.3,.05,.2,1);
+}
+.diary3d[data-page="1"] .diary-left { transition: visibility 0s .4s; }
+@media (prefers-reduced-motion: reduce) {
+  .diary3d[data-page="1"] .diary-cover,
+  .diary3d[data-page="0"] .diary-cover { transition: none; }
+}
