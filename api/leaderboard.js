@@ -32,7 +32,7 @@ export default async function handler(req, res) {
     }
     const ranked = users.map(u => ({
       id: u.id,
-      name: String(u.user_metadata?.full_name || '').trim() || `Intern ${u.id.slice(0, 4)}`,
+      name: String(u.user_metadata?.full_name || '').trim() || u.email || 'Intern',
       hours: Math.round((totals.get(u.id) || 0) * 100) / 100,
       hasAvatar: u.user_metadata?.has_avatar === true,
     })).sort((a, b) => b.hours - a.hours || a.id.localeCompare(b.id))

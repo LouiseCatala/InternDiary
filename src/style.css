@@ -268,3 +268,24 @@
 @media (prefers-reduced-motion: reduce) {
   .diary3d[data-page="1"] .diary-cover { transition: none; }
 }
+
+/* Photo sheets stay fully visible inside the paper frame. */
+.diary3d[data-page="1"] .diary-right {
+  display: grid; place-items: center; padding: 10px;
+  background: #fff1d2; overflow: hidden;
+}
+.diary3d[data-page="1"] .diary-right img,
+.diary-turning-front img {
+  display: block; width: 100%; height: 100%; min-height: 0;
+  object-fit: contain; object-position: center; border-radius: 3px;
+}
+.diary-turning-front { padding: 10px; }
+.diary-turning-front::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #9c774533, transparent 18%, #fff8e822 72%, #80644022);
+}
+.diary-turning-back { box-shadow: inset 10px 0 14px #9e805544; }
+.diary-left .diary-saved-caption { overflow-wrap: anywhere; white-space: pre-wrap; }
+@media (prefers-reduced-motion: reduce) {
+  .diary-turning-leaf { display: none; }
+}

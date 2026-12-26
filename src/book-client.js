@@ -12,13 +12,16 @@ export function setupDiary() {
     .then(data => Array.isArray(data?.photos) ? data.photos : [])
     .catch(() => [])
 
-  const show = photo => {
+  const showCaption = photo => {
+    caption.textContent = photo.caption || ''
+    caption.hidden = !photo.caption
+  }
+  const show = (photo, updateCaption = true) => {
     const img = document.createElement('img')
     img.alt = 'OJT Gallery photo'
     img.src = photo.photoUrl
     right.replaceChildren(img)
-    caption.textContent = photo.caption || ''
-    caption.hidden = !photo.caption
+    if (updateCaption) showCaption(photo)
   }
   const preload = photo => {
     if (!photo) return Promise.resolve(false)
@@ -26,8 +29,8 @@ export function setupDiary() {
     img.src = photo.photoUrl
     return img.decode().then(() => true).catch(() => false)
   }
-  const turn = async () => {
-    if (reduced || !Element.prototype.animate) return
+  const turn = async nextPhoto => {
+    if (reduced || !Element.prototype.animate) { show(nextPhoto); return }
     const leaf = document.createElement('div')
     leaf.className = 'diary-turning-leaf'
     const front = document.createElement('div')
@@ -38,13 +41,23 @@ export function setupDiary() {
     back.className = 'diary-turning-back'
     leaf.append(front, back)
     diary.querySelector('.diary-spread').append(leaf)
+    show(nextPhoto, false)
     try {
       await leaf.animate(
-        [{ transform: 'translateZ(16px) rotateY(0)' },
-         { transform: 'translateZ(16px) rotateY(-180deg)' }],
-        { duration: 850, easing: 'cubic-bezier(.3,.05,.18,1)', fill: 'forwards' }
+        [
+          { transform: 'translateZ(16px) rotateY(0) skewY(0)', offset: 0 },
+          { transform: 'translateZ(22px) rotateY(-70deg) skewY(-1deg)', offset: .4 },
+          { transform: 'translateZ(22px) rotateY(-120deg) skewY(1deg)', offset: .65 },
+          { transform: 'translateZ(16px) rotateY(-180deg) skewY(0)', offset: 1 },
+        ],
+        { duration: 950, easing: 'cubic-bezier(.35,.04,.16,1)', fill: 'forwards' }
       ).finished
-    } finally { leaf.remove() }
+    } catch {
+      // Keep the next page visible if the browser cancels the animation.
+    } finally {
+      showCaption(nextPhoto)
+      leaf.remove()
+    }
   }
   control.onclick = async () => {
     if (busy) return
@@ -64,9 +77,8 @@ export function setupDiary() {
         let next = index + 1
         while (next < photos.length && !await preload(photos[next])) next++
         if (next < photos.length) {
-          await turn()
+          await turn(photos[next])
           index = next
-          show(photos[index])
           control.setAttribute('aria-label', index + 1 < photos.length ? 'Turn to next photo' : 'Close diary')
           preload(photos[index + 1])
         } else {
