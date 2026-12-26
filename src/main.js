@@ -2,7 +2,7 @@ import { setupDiary } from './book-client.js'
 import { createClient } from '@supabase/supabase-js'
 import { createElement, icons } from 'lucide'
 import './style.css'
-import { exportEntriesCsv } from './csv-export.js'
+import { exportMonthlyWorkbook } from './workbook-export.js'
 import { showAdminPage } from './admin.js'
 import { openProfile } from './profile.js'
 import { showGallery } from './gallery.js'
@@ -96,7 +96,7 @@ const logo = html`
   </div>
   <span>
     intern
-    <span class="logo-light">log.</span>
+    <span class="logo-light">diary.</span>
   </span>
 `
 
@@ -238,13 +238,13 @@ function authPage() {
               </button>
               <div class="form-message" role="alert"></div>
             </form>
-            <div class="switch-copy">${mode === 'signup' ? 'Already have an account?' : 'New to InternLog?'} <button id="switch-auth">${mode === 'signup' ? 'Sign in' : 'Create an account'}</button>
+            <div class="switch-copy">${mode === 'signup' ? 'Already have an account?' : 'New to Intern Diary?'} <button id="switch-auth">${mode === 'signup' ? 'Sign in' : 'Create an account'}</button>
             </div>${!db ? '<p class="config-note">Connect Supabase to enable accounts.</p>' : ''}</div>
         </section>
         <footer class="auth-footer">
-          <strong>InternLog</strong>
+          <strong>Intern Diary</strong>
           <p>This diary was created to record daily tasks, experiences, and lessons learned during the On-the-Job Training (OJT) program, making them easy to revisit anytime.</p>
-          <span>Â© 2026 InternLog</span>
+          <span>Â© 2026 Intern Diary</span>
         </footer>
       </main>
   `
@@ -563,7 +563,7 @@ function dashboard() {
                   ${monthOptions}
                 </select>
               </div>
-              <button type="button" class="csv-export" id="export-entries" title="Export all your entries as CSV">Export CSV</button>
+              <button type="button" class="csv-export" id="export-entries" title="Export the selected month as Excel">Export Excel</button>
             </div>
             <div class="calendar-scroll">
               <div class="weekdays">
@@ -725,7 +725,7 @@ function dashboard() {
       onSignOut: signOut,
     })
   document.querySelector('#new-entry').onclick = () => openEditor(today)
-  document.querySelector('#export-entries').onclick = () => exportEntriesCsv(entries, month)
+  document.querySelector('#export-entries').onclick = () => exportMonthlyWorkbook(entries, month, session.user.email)
   document.querySelector('#calendar-year').onchange = (e) =>
     setCalendarMonth(Number(e.target.value), Number(month.slice(5)))
   document.querySelector('#calendar-month').onchange = (e) =>

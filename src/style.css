@@ -317,3 +317,12 @@
   .diary3d[data-page="1"] .diary-cover,
   .diary3d[data-page="0"] .diary-cover { transition: none; }
 }
+
+/* The open sheet must disappear as soon as the cover starts closing. */
+.diary3d[data-page="0"] .diary-left {
+  visibility: hidden !important;
+  transition: none !important;
+}
+.diary3d[data-page="0"] .diary-right img {
+  opacity: 1; transition: none;
+}

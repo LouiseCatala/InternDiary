@@ -1,4 +1,4 @@
-import { exportEntriesCsv } from './csv-export.js'
+import { exportMonthlyWorkbook } from './workbook-export.js'
 
 export function renderUserOverview(container, data, { icon, escapeHtml }) {
   const { user, entries } = data
@@ -54,7 +54,7 @@ export function renderUserOverview(container, data, { icon, escapeHtml }) {
             <select data-month aria-label="Month">${monthNames.map((name, i) =>
               `<option value="${i + 1}" ${i + 1 === m ? 'selected' : ''}>${name}</option>`).join('')}</select>
           </div>
-          <button type="button" class="csv-export" data-export title="Export this user's entries as CSV">Export CSV</button>
+          <button type="button" class="csv-export" data-export title="Export this user’s selected month as Excel">Export Excel</button>
         </div>
         <div class="calendar-scroll"><div class="weekdays">
           ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<span>${d}</span>`).join('')}
@@ -71,7 +71,7 @@ export function renderUserOverview(container, data, { icon, escapeHtml }) {
           </button>`).join('') || '<div class="no-recent">No entries yet.</div>'}</div>
       </section>`
     container.querySelector('[data-export]').onclick = () =>
-      exportEntriesCsv(entries, month, 'internlog-' + user.id)
+      exportMonthlyWorkbook(entries, month, user.email)
     const changeMonth = () => {
       const y = container.querySelector('[data-year]').value
       const n = container.querySelector('[data-month]').value

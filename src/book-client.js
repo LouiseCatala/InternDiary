@@ -75,6 +75,10 @@ export function setupDiary() {
     control.setAttribute('aria-label', 'Open diary')
     index = -1
     await wait(850)
+    right.replaceChildren()
+    caption.textContent = ''
+    caption.hidden = true
+    spread.querySelectorAll('.diary-turning-leaf').forEach(leaf => leaf.remove())
     delete diary.dataset.closing
   }
   control.onclick = async () => {
