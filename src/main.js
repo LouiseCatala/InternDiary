@@ -320,6 +320,27 @@ async function loadEntries() {
   }
   entries = loaded
 }
+function mountMobileMenu(sidebar) {
+  const menu = document.createElement('details')
+  menu.className = 'workspace-menu'
+  const toggle = document.createElement('summary')
+  toggle.textContent = 'Menu'
+  toggle.setAttribute('aria-label', 'Workspace menu')
+  const items = document.createElement('div')
+  items.className = 'workspace-menu-items'
+  for (const child of [...sidebar.children]) {
+    if (!child.classList.contains('brand')) items.append(child)
+  }
+  menu.append(toggle, items)
+  sidebar.append(menu)
+  items.addEventListener('click', event => {
+    if (event.target.closest('button')) menu.open = false
+  })
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { menu.open = false; toggle.focus() }
+  })
+}
+
 function mountNavigation(active) {
   const sidebar = document.querySelector('.sidebar')
   if (!sidebar) return
@@ -348,6 +369,7 @@ function mountNavigation(active) {
       button.onclick = () => openWorkspace(button.dataset.workspace)
     })
     sidebar.querySelector('.signout').onclick = signOut
+    mountMobileMenu(sidebar)
     return
   }
   sidebar.innerHTML = html`
@@ -372,6 +394,7 @@ function mountNavigation(active) {
     button.onclick = () => openWorkspace(button.dataset.workspace)
   })
   sidebar.querySelector('.signout').onclick = signOut
+    mountMobileMenu(sidebar)
 }
 
 function openWorkspace(page, id) {

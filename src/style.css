@@ -451,3 +451,48 @@
 /* Lift the entire book within the scene. */
 .auth-art .diary3d { top: -20px; left: -56px; }
 @media (max-width: 760px) { .auth-art .diary3d { top: 8px; left: -48px; } }
+
+.workspace-menu, .workspace-menu-items { display: contents; }
+.workspace-menu > summary { display: none; }
+@media (max-width: 760px) {
+  .dashboard .sidebar {
+    position: relative; display: flex; flex-direction: row;
+    align-items: center; justify-content: space-between; z-index: 20;
+    width: 100%; padding: 16px; gap: 12px;
+  }
+  .dashboard .sidebar .brand { font-size: 22px; }
+  .workspace-menu { display: block; }
+  .workspace-menu > summary {
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    padding: 10px 14px; border: 1px solid #bdcdb4; border-radius: 10px;
+    background: #dce7d4; font-weight: 700; list-style: none;
+  }
+  .workspace-menu > summary::-webkit-details-marker { display: none; }
+  .workspace-menu > summary::after { content: '⌄'; }
+  .workspace-menu[open] > summary::after { content: '⌃'; }
+  .workspace-menu:not([open]) > .workspace-menu-items { display: none; }
+  .workspace-menu[open] > .workspace-menu-items {
+    display: flex; flex-direction: column; gap: 10px; position: absolute;
+    top: calc(100% + 4px); left: 12px; right: 12px; padding: 16px;
+    background: #f7f4e9; border: 1px solid #bdcdb4; border-radius: 16px;
+    box-shadow: 4px 6px 0 #aabd9e; max-height: 70dvh; overflow-y: auto;
+  }
+  .dashboard .sidebar .workspace-menu nav { flex-direction: column; gap: 6px; }
+  .dashboard .sidebar .workspace-menu nav button,
+  .dashboard .sidebar .workspace-menu .signout { width: 100%; text-align: left; min-height: 44px; }
+  .auth-art .scene { min-height: 310px; margin: 20px 0; padding: 0; }
+  .auth-art .diary3d {
+    top: 0; left: 0; width: min(190px, 40cqw);
+    transform: rotateY(-4deg) rotateX(2deg);
+  }
+  .auth-art .diary3d[data-page="1"] {
+    transform: translateX(50%) rotateY(-4deg) rotateX(2deg);
+  }
+  .auth-art .diary-cover { padding: 18px 15px 18px 22px; }
+  .auth-art .diary-cover strong { font-size: clamp(28px, 8vw, 45px); letter-spacing: -2px; }
+  .auth-art .diary-cover small { font-size: 7px; }
+  .auth-art .diary-left .diary-saved-caption { font-size: clamp(11px, 3.3vw, 15px); }
+  .auth-art .hours-card { right: 0; transform: rotate(7deg) scale(.7); transform-origin: right center; }
+  .auth-art .note-card { display: none; }
+  .auth-art .art-footer { top: 0; }
+}
