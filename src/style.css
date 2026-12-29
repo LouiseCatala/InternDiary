@@ -513,3 +513,13 @@
   .dashboard .sidebar > .brand { margin: 0; min-width: 0; font-size: 22px; }
   .dashboard .sidebar > .workspace-menu { flex: 0 0 auto; margin: 0; align-self: center; }
 }
+
+/* Desktop sidebar footer actions. */
+@media (min-width: 761px) {
+  .dashboard .sidebar > .workspace-menu { display: block; flex: 1; min-height: 0; }
+  .dashboard .sidebar > .workspace-menu::details-content { height: 100%; }
+  .dashboard .sidebar .workspace-menu-items { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow-y: auto; padding-bottom: 6px; }
+  .dashboard .sidebar .sidebar-grow { display: block; flex: 1 0 24px; }
+  .dashboard .sidebar .workspace-menu-items > :not(.sidebar-grow) { flex-shrink: 0; }
+  .dashboard .sidebar .gallery-card { margin-bottom: 16px; }
+}

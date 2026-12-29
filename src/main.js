@@ -320,7 +320,10 @@ async function loadEntries() {
   }
   entries = loaded
 }
+let cleanupMenuViewport = () => {}
 function mountMobileMenu(sidebar) {
+  cleanupMenuViewport()
+  const mobileViewport = matchMedia('(max-width: 760px)')
   const menu = document.createElement('details')
   menu.className = 'workspace-menu'
   const toggle = document.createElement('summary')
@@ -333,11 +336,15 @@ function mountMobileMenu(sidebar) {
   }
   menu.append(toggle, items)
   sidebar.append(menu)
+  const syncMenuViewport = () => { menu.open = !mobileViewport.matches }
+  syncMenuViewport()
+  mobileViewport.addEventListener('change', syncMenuViewport)
+  cleanupMenuViewport = () => mobileViewport.removeEventListener('change', syncMenuViewport)
   items.addEventListener('click', event => {
-    if (event.target.closest('button')) menu.open = false
+    if (mobileViewport.matches && event.target.closest('button')) menu.open = false
   })
   menu.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { menu.open = false; toggle.focus() }
+    if (mobileViewport.matches && event.key === 'Escape') { menu.open = false; toggle.focus() }
   })
 }
 
