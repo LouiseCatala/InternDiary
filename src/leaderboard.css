@@ -1,15 +1,32 @@
-.leaderboard-page { max-width: 850px; }
-.leader-heading { margin-bottom: 16px; }
+/* Leaderboards: rankings, podium and responsive styles */
+
+.leaderboard-page {
+  max-width: 850px;
+}
+.leader-heading {
+  margin-bottom: 16px;
+}
 .leader-heading h1 {
   font-size: clamp(30px, 3.2vw, 43px);
-  letter-spacing: -.055em;
+  letter-spacing: -0.055em;
   line-height: 1.1;
   margin: 0 0 4px;
 }
-.leader-heading h1 span { color: #bf6647; }
-.leader-heading p { color: #697365; font-size: 14px; margin: 0; }
-#leader-message { color: #687662; font-size: 12px; }
-#leader-message:empty { display: none; }
+.leader-heading h1 span {
+  color: #bf6647;
+}
+.leader-heading p {
+  color: #697365;
+  font-size: 14px;
+  margin: 0;
+}
+#leader-message {
+  color: #687662;
+  font-size: 12px;
+}
+#leader-message:empty {
+  display: none;
+}
 .leader-podium {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -36,10 +53,22 @@
   border-color: #d4bc83;
   box-shadow: 3px 4px 0 #cbb584;
 }
-.leader-podium-card svg { width: 16px; height: 16px; color: #91692c; }
-.leader-podium-card strong { font-size: 15px; }
-.leader-podium-card b { font-size: 15px; }
-.leader-podium-card span, .leader-row span { color: #65725f; font-size: 12px; }
+.leader-podium-card svg {
+  width: 16px;
+  height: 16px;
+  color: #91692c;
+}
+.leader-podium-card strong {
+  font-size: 15px;
+}
+.leader-podium-card b {
+  font-size: 15px;
+}
+.leader-podium-card span,
+.leader-row span {
+  color: #65725f;
+  font-size: 12px;
+}
 .leader-avatar {
   width: 48px;
   height: 48px;
@@ -51,7 +80,7 @@
 }
 .leader-list-section h2 {
   font-size: 20px;
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
   margin: 0 0 10px;
 }
 .leader-row {
@@ -65,14 +94,37 @@
   border-radius: 9px;
   font-size: 14px;
 }
-.leader-row .leader-avatar { width: 32px; height: 32px; }
-.leader-row strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-#leader-more { margin-top: 10px; }
-#leader-more[hidden] { display: none; }
+.leader-row .leader-avatar {
+  width: 32px;
+  height: 32px;
+}
+.leader-row strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#leader-more {
+  margin-top: 10px;
+}
+#leader-more[hidden] {
+  display: none;
+}
 @media (max-width: 600px) {
-  .leader-podium { gap: 6px; }
-  .leader-podium-card { padding: 8px 4px; font-size: 12px; }
-  .leader-podium-card.rank-1 { padding-top: 12px; }
-  .leader-podium .leader-avatar { width: 36px; height: 36px; }
-  .leader-podium-card strong { font-size: 12px; }
+  .leader-podium {
+    gap: 6px;
+  }
+  .leader-podium-card {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+  .leader-podium-card.rank-1 {
+    padding-top: 12px;
+  }
+  .leader-podium .leader-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .leader-podium-card strong {
+    font-size: 12px;
+  }
 }
