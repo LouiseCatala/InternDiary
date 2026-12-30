@@ -145,6 +145,12 @@ export async function showAdminPage(options, state = { view: 'users', page: 1 })
       renderUserOverview(body, data, { icon, escapeHtml })
     } else {
       body.innerHTML = '<section class="surface admin-surface"><h2>Users</h2><div class="admin-user-list"></div></section>'
+      const photosLink = document.createElement('button')
+      photosLink.type = 'button'
+      photosLink.className = 'primary-button admin-photos-link'
+      photosLink.textContent = 'View all uploaded photos'
+      photosLink.onclick = () => openWorkspace('admin-gallery')
+      body.prepend(photosLink)
       const list = body.querySelector('.admin-user-list')
       for (const user of data.users) {
         const row = document.createElement('div')

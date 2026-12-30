@@ -5,7 +5,7 @@ export function mountMediaLibrary(parent, original, { db, escapeHtml: esc, isAdm
   const tabs = document.createElement('div')
   tabs.className = 'gallery-tabs'
   tabs.innerHTML = '<button type="button" aria-pressed="true">Media Library</button><button type="button" aria-pressed="false">Diary Book</button>'
-  if (isAdmin) tabs.lastChild.textContent = 'Gallery management'
+  if (isAdmin) tabs.lastChild.textContent = 'Diary Book photos'
   const panel = document.createElement('section')
   panel.className = 'media-library'
   panel.hidden = false
