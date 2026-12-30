@@ -1,3 +1,4 @@
+import { mountMediaLibrary } from './media-library.js'
 import { renderUserOverview } from './admin-overview.js'
 export async function showAdminPage(options, state = { view: 'users', page: 1 }) {
   const { app, icon, escapeHtml, adminRequest, mountNavigation, openWorkspace } = options
@@ -35,8 +36,10 @@ export async function showAdminPage(options, state = { view: 'users', page: 1 })
   mountNavigation(view === 'gallery' ? 'admin-gallery' : 'admin')
   const heading = root.querySelector('.admin-workspace-heading')
   const body = root.querySelector('.admin-workspace-body')
+  if (view === 'gallery') mountMediaLibrary(body.parentElement, body, options)
   const title = view === 'gallery' ? 'OJT Gallery' : view === 'user' ? 'Overview' : 'Admin panel'
   heading.classList.add('gallery-heading')
+  if (view === 'gallery') heading.classList.add('ojt-heading')
   heading.innerHTML = `<div class="eyebrow dark">${view === 'gallery' ? 'ADMIN COLLECTION' : 'ADMIN WORKSPACE'}</div>
     <h1>${title}<span>.</span></h1>`
   if (view === 'user') {

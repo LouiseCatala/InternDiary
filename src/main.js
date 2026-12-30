@@ -1,3 +1,4 @@
+import { mountMediaLibrary } from './media-library.js'
 import { setupDiary } from './book-client.js'
 import { createClient } from '@supabase/supabase-js'
 import { createElement, icons } from 'lucide'
@@ -405,8 +406,12 @@ function mountNavigation(active) {
 }
 
 function openWorkspace(page, id) {
+  return curtainSwipe(() => renderWorkspace(page, id))
+}
+
+function renderWorkspace(page, id) {
   const options = {
-    app, logo, icon, db, escapeHtml, adminRequest, dashboard, signOut, mountNavigation, openWorkspace,
+    app, logo, icon, db, escapeHtml, adminRequest, dashboard, signOut, mountNavigation, openWorkspace, isAdmin,
   }
   if (page === 'overview' || page === 'entries') {
     dashboard()
@@ -414,6 +419,7 @@ function openWorkspace(page, id) {
   } else if (page === 'gallery') {
     showGallery(options)
     mountNavigation('gallery')
+    mountMediaLibrary(document.querySelector('.gallery-layout'), document.querySelector('.gallery-grid'), options)
   } else if (page === 'leaderboard') {
     showLeaderboard(options)
     mountNavigation('leaderboard')
@@ -930,3 +936,4 @@ if (db) {
     } else authPage()
   })
 } else authPage()
+import { curtainSwipe } from './curtain-swipe.js'
